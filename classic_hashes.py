@@ -83,7 +83,7 @@ def eval_classic(hash_fn, loader, surr, eps_list, device, hash_size=5):
             fgsm_h[eps].append(hash_fn(xf,hash_size))
             xp = x.clone(); xorig=x.clone()
             for _ in range(10):
-                xp=xp.detach().requires_grad_(True).to(device)
+                xp=xp.to(device).detach().requires_grad_(True)
                 with torch.enable_grad(): F.cross_entropy(surr(xp),y.to(device)).backward()
                 xp=(xp+eps/4*xp.grad.sign()).detach().cpu()
                 xp=(xorig+(xp-xorig).clamp(-eps,eps)).clamp(0,1)
